@@ -4,356 +4,114 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ryne Starnes | Physics Undergraduate Student</title>
-
-  <!--
-    ====================================================================
-    GOOGLE FONTS
-    ====================================================================
-  -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
-
-  <style>
-    /* ====================================================================
-       COLOR VARIABLES
-       ====================================================================
-    */
-    :root {
-      --bg-color: #0c0908;        /* main background - black */
-      --bg-secondary: #733635;    /* garnet background for cards/sections */
-      --text-color: #e8e0d4;      /* main text color - warm off-white */
-      --text-muted: #b3a89c;      /* dimmer text, used for secondary info */
-      --accent-color: #c9a66b;    /* gold/brass accent - used for links, borders, highlights */
-      --accent-hover: #e0c08f;    /* lighter gold for hover effects */
-      --border-color: #3a332b;    /* subtle border/divider color */
-    }
-
-    /* ====================================================================
-       GLOBAL RESET & BASE STYLES
-       ====================================================================
-       This removes default browser spacing and sets the base font/colors
-       for the whole page. "*" means "apply to everything".
-    */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box; /* makes width/height calculations more predictable */
-    }
-
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      font-family: 'Lora', serif; /* default body font */
-      line-height: 1.6;           /* spacing between lines of text */
-      padding: 0;
-    }
-
-    /* ====================================================================
-       HEADINGS
-       ====================================================================
-       Applies the fancier "Playfair Display" font to all headings,
-       and gives them the gold accent color.
-    */
-    h1, h2, h3 {
-      font-family: 'Playfair Display', serif;
-      color: var(--accent-color);
-      margin-bottom: 0.5em;
-    }
-
-    /* ====================================================================
-       NAVIGATION BAR
-       ====================================================================
-       The bar at the top of the page with links to each section.
-    */
-    nav {
-      display: flex;              /* lays out children side-by-side */
-      justify-content: center;    /* centers the nav links horizontally */
-      gap: 2rem;                  /* spacing between nav links */
-      padding: 1.5rem;
-      background-color: var(--bg-secondary);
-      border-bottom: 1px solid var(--border-color);
-      flex-wrap: wrap;            /* allows links to wrap on small screens */
-    }
-
-    nav a {
-      color: var(--text-color);
-      text-decoration: none;      /* removes underline */
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
-      letter-spacing: 0.05em;     /* slightly spreads out letters */
-      transition: color 0.2s ease; /* smooth color change on hover */
-    }
-
-    nav a:hover {
-      color: var(--accent-color);
-    }
-
-    /* ====================================================================
-       HERO / HEADER SECTION
-       ====================================================================
-       The big intro section at the top of the homepage with your name
-       and a short tagline.
-    */
-    header.hero {
-      text-align: center;
-      padding: 4rem 1rem;
-    }
-
-    header.hero h1 {
-      font-size: 2.5rem;
-      margin-bottom: 0.25em;
-    }
-
-    header.hero p {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-    }
-
-    /* ====================================================================
-       SECTION CONTAINERS
-       ====================================================================
-       Each major block (About, CV, Gallery, Links) is wrapped in a
-       <section class="section">. This controls spacing and max width
-       so text doesn't stretch too wide on big screens.
-    */
-    .section {
-      max-width: 800px;     /* prevents content from getting too wide */
-      margin: 0 auto;       /* centers the section horizontally */
-      padding: 3rem 1.5rem;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .section:last-child {
-      border-bottom: none;
-    }
-
-    /* ====================================================================
-       PROFILE / GALLERY IMAGES
-       ====================================================================
-       Styling for images. "max-width: 100%" keeps images from
-       overflowing their container on small screens.
-    */
-    .profile-img {
-      display: block;
-      max-width: 200px;
-      border-radius: 50%;        /* makes the image circular */
-      margin: 0 auto 1.5rem auto;
-      border: 3px solid var(--accent-color);
-    }
-
-    .gallery {
-      display: grid;
-      /* creates a responsive grid: columns are at least 150px wide,
-         and as many fit as possible */
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 1rem;
-    }
-
-    .gallery img {
-      width: 100%;
-      height: 280px;
-      object-fit: cover;   /* crops images to fill the box without distortion */
-      border-radius: 4px;
-      border: 1px solid var(--border-color);
-    }
-
-    .gallery figure {
-      margin: 0;
-    }
-
-    .gallery figcaption {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      text-align: center;
-      margin-top: 0.4rem;
-      font-family: 'Lora', serif;
-    }
-
-    /* ====================================================================
-       CV / DOWNLOAD BUTTON
-       ====================================================================
-       A styled button-looking link, e.g., for downloading your CV PDF.
-    */
-    .button {
-      display: inline-block;
-      background-color: var(--accent-color);
-      color: var(--bg-color);
-      padding: 0.7rem 1.5rem;
-      border-radius: 4px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: background-color 0.2s ease;
-    }
-
-    .button:hover {
-      background-color: var(--accent-hover);
-    }
-
-    /* ====================================================================
-       SOCIAL / PROFILE LINKS
-       ====================================================================
-       The list of links to LinkedIn, GitHub, etc.
-    */
-    .links-list {
-      list-style: none;     /* removes bullet points */
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .links-list a {
-      color: var(--text-color);
-      text-decoration: none;
-      border: 1px solid var(--border-color);
-      padding: 0.75rem 1rem;
-      border-radius: 4px;
-      display: block;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .links-list a:hover {
-      border-color: var(--accent-color);
-      color: var(--accent-color);
-    }
-
-    /* ====================================================================
-       FOOTER
-       ====================================================================
-    */
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-  </style>
+  <link rel="stylesheet" type="text/css" href="style.css">
 </head>
-<body>
+<body id="top">
+<div id="page">
 
-  <!--
-    ====================================================================
-    NAVIGATION BAR
-    ====================================================================
-    These links use "#about", "#cv", etc. The "#" links jump to the
-    section on this same page with id="about", id="cv", etc.
-    (See the <section id="..."> tags below.)
-  -->
-  <nav>
-    <a href="#about">About</a>
-    <a href="#cv">CV</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#links">Links</a>
-  </nav>
-
-  <!--
-    ====================================================================
-    HERO SECTION
-    ====================================================================
-  -->
-  <header class="hero">
+  <!-- ==================== BANNER ==================== -->
+  <div id="banner">
     <h1>Ryne Starnes</h1>
-    <p>Physics & Astrophysics | Applied Mathematics | Florida State University</p>
-  </header>
+    <p>Physics &amp; Astrophysics | Applied Mathematics<br>Florida State University</p>
+  </div>
 
-  <!--
-    ====================================================================
-    ABOUT ME SECTION
-    ====================================================================
-  -->
-  <section class="section" id="about">
-    <h2>About Me</h2>
-    <img src="profile.jpg" alt="My profile photo" class="profile-img">
-    <p>
-      I'm an undergraduate student pursuing a dual degree in Physics & Astrophysics
-      and Applied & Computational Mathematics at Florida State University. I stay
-      very involved with my department, especially through the Society of Physics
-      Students, and the various outreach events our department hosts.
-      My research focuses on machine learning applications in particle physics,
-      including work with the CMS collaboration. I'm currently exploring PhD
-      programs focused on ML applications in particle and neutrino physics.
-      I would absolutely love to work on the IceCube, DUNE, and/or CMS/ATLAS
-      experiments in my graduate studies.
-    </p>
-    <p style="margin-top: 1rem;">
-      My family and I are all from Fort Myers, FL, but I've also lived a good chunk of
-      my life in Lawrenceville, GA and Frisco, TX. It wasn't until high school that I 
-      decided that I wanted to study science in college, and it wasn't until I got to
-      college that I decided to study physics, but it was the best decision of my life.
-      The research I've done has felt so rewarding, and the people I've met
-      are incredibly inspiring.
-    </p>
-    <p style="margin-top: 1rem;">
-      I haven't had much opportunity to, but I love seeing new places! I've only traveled 
-      in the U.S., and my favorite cities so far are Atlanta, Knoxville, and Madison. 
-      I've also started to enjoy outdoors activities a lot more recently, especially fishing 
-      and the beach.
-    </p>
-  </section>
+  <div id="columns">
 
-  <!--
-    ====================================================================
-    CV SECTION
-    ====================================================================
-  -->
-  <section class="section" id="cv">
-    <h2>Curriculum Vitae</h2>
-    <p style="margin-bottom: 1rem;">
-      You can view or download my full CV below.
-    </p>
-    <a href="cv.pdf" class="button" target="_blank">View CV (PDF)</a>
-
-    
-  </section>
-
-  <!--
-    ====================================================================
-    GALLERY SECTION
-    ====================================================================
-  -->
-  <section class="section" id="gallery">
-    <h2>Gallery</h2>
-    <div class="gallery">
-      <figure>
-       <img src="physcon.jpeg" alt="Presenting my poster at the 2025 Physics and Astronomy Congress">
-       <figcaption>Presenting my poster at the 2025 Physics and Astronomy Congress</figcaption>
-      </figure>
-
-      <figure>
-       <img src="circus.jpeg" alt="With some friends, volunteering for our department's Circus of Physics event">
-       <figcaption>With some friends, volunteering for our department's Circus of Physics event</figcaption>
-      </figure>
-
-      <figure>
-       <img src="pie.jpeg" alt="Getting pied in the face at a Society of Physics Students fundraising event">
-       <figcaption>Getting pied in the face at a Society of Physics Students fundraising event</figcaption>
-      </figure>
-      <!-- Add more <img> lines here as needed -->
+    <!-- ==================== SIDEBAR ==================== -->
+    <div id="sidebar">
+      <div class="box">
+        <h2>Navigation</h2>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#cv">CV</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#links">Links</a></li>
+        </ul>
+      </div>
     </div>
-  </section>
 
-  <!--
-    ====================================================================
-    LINKS SECTION
-    ====================================================================
-  -->
-  <section class="section" id="links">
-    <h2>My Online Profiles</h2>
-    <ul class="links-list">
-      <li><a href="https://github.com/rynecs" target="_blank">GitHub</a></li>
-      <li><a href="https://linkedin.com/in/ryne-starnes" target="_blank">LinkedIn</a></li>
-      <li><a href="mailto:rcs22j@fsu.edu" target="_blank">Academic Email</a></li>
-    </ul>
-  </section>
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <div id="content">
 
-  <!--
-    ====================================================================
-    FOOTER
-    ====================================================================
-  -->
-  <footer>
-    <p>&copy; 2026 Ryne Starnes. Built with HTML & CSS, hosted on GitHub Pages.</p>
-  </footer>
+      <div class="section" id="about">
+        <h2>About Me</h2>
+        <img src="images/profile.jpg" alt="My profile photo" width="175" height="220" class="photo" id="profile">
+        <p>
+          I'm an undergraduate student pursuing a dual degree in Physics &amp; Astrophysics
+          and Applied &amp; Computational Mathematics at Florida State University. I stay
+          very involved with my department, especially through the Society of Physics
+          Students, and the various outreach events our department hosts. My research
+          focuses on machine learning applications in particle physics, including work with
+          the CMS collaboration. I'm currently exploring PhD programs focused on ML
+          applications in particle and neutrino physics. I would absolutely love to work on
+          the IceCube, DUNE, and/or CMS/ATLAS experiments in my graduate studies.
+        </p>
+        <p>
+          My family and I are all from Fort Myers, FL, but I've also lived a good chunk of
+          my life in Lawrenceville, GA and Frisco, TX. It wasn't until high school that I
+          decided that I wanted to study science in college, and it wasn't until I got to
+          college that I decided to study physics, but it was the best decision of my life.
+          The research I've done has felt so rewarding, and the people I've met are
+          incredibly inspiring.
+        </p>
+        <p>
+          I haven't had much opportunity to, but I love seeing new places! I've only
+          traveled in the U.S., and my favorite cities so far are Atlanta, Knoxville, and
+          Madison. I've also started to enjoy outdoors activities a lot more recently,
+          especially fishing and the beach.
+        </p>
+        <div class="top"><a href="#top">Back to top</a></div>
+      </div>
 
+      <div class="section" id="cv">
+        <h2>Curriculum Vitae</h2>
+        <p>You can view or download my full CV below.</p>
+        <a href="cv.pdf" class="button" target="_blank">View CV (PDF)</a>
+        <div class="top"><a href="#top">Back to top</a></div>
+      </div>
+
+      <div class="section" id="gallery">
+        <h2>Gallery</h2>
+        <!-- Each photo links to a bigger copy. To add more, start a new <tr> row. -->
+        <table id="photos">
+          <tr>
+            <td>
+              <a href="images/physcon.jpg"><img src="images/physcon_thumb.jpg" width="165" height="220" class="photo" alt="Presenting my poster at the 2025 Physics and Astronomy Congress"></a>
+              Presenting my poster at the 2025 Physics and Astronomy Congress
+            </td>
+            <td>
+              <a href="images/circus.jpg"><img src="images/circus_thumb.jpg" width="165" height="220" class="photo" alt="With some friends, volunteering for our department's Circus of Physics event"></a>
+              With some friends, volunteering for our department's Circus of Physics event
+            </td>
+            <td>
+              <a href="images/pie.jpg"><img src="images/pie_thumb.jpg" width="165" height="220" class="photo" alt="Getting pied in the face at a Society of Physics Students fundraising event"></a>
+              Getting pied in the face at a Society of Physics Students fundraising event
+            </td>
+          </tr>
+        </table>
+        <div class="top"><a href="#top">Back to top</a></div>
+      </div>
+
+      <div class="section" id="links">
+        <h2>My Online Profiles</h2>
+        <div class="box">
+          <ul>
+            <li><a href="https://github.com/rynecs" target="_blank">GitHub</a></li>
+            <li><a href="https://linkedin.com/in/ryne-starnes" target="_blank">LinkedIn</a></li>
+            <li><a href="mailto:rcs22j@fsu.edu" target="_blank">Academic Email</a></li>
+          </ul>
+        </div>
+        <div class="top"><a href="#top">Back to top</a></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <div id="footer">
+    <p>&copy; 2026 Ryne Starnes. Built with HTML &amp; CSS, hosted on GitHub Pages.</p>
+  </div>
+
+</div>
 </body>
 </html>

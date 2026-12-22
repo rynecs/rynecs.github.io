@@ -1,0 +1,163 @@
+/* =====================================================================
+   COLORS USED ON THIS SITE
+   garnet  #782F40      dark garnet #4A181E      gold      #CEB888
+   cream   #FBF7EC      text        #333333      hairline  #CDBF9C
+   ===================================================================== */
+
+body {
+  margin: 0;
+  padding: 16px 0;
+  background: #4A181E url(images/bg.gif);
+  color: #333333;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+a:link    { color: #8A1F33; }
+a:visited { color: #6B4A5A; }
+a:hover,
+a:focus   { color: #B35A00; }
+
+img { border: 0; }
+
+/* ---------- Page frame: fixed 760px, centered (made for 800x600) ---------- */
+#page {
+  width: 760px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border: 1px solid #1F0A0D;
+  outline: 3px solid #CEB888;
+}
+
+/* ---------- Banner ---------- */
+#banner {
+  height: 120px;
+  background: #5A181E url(images/banner.gif) no-repeat right top;
+  border-bottom: 3px solid #CEB888;
+}
+#banner h1 {
+  margin: 0;
+  padding: 28px 0 0 20px;
+  font: bold 32px/1.1 "Trebuchet MS", Verdana, sans-serif;
+  letter-spacing: -1px;
+  color: #FFFFFF;
+  text-shadow: 2px 2px 0 #2B0B10;
+}
+#banner p {
+  margin: 8px 0 0 21px;
+  width: 400px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #F0DFB4;
+}
+
+/* ---------- Two columns ---------- */
+#columns { overflow: hidden; background: #FBF7EC; }
+#sidebar { float: left; width: 170px; padding: 12px 0 12px 12px; }
+#content {
+  margin-left: 194px;
+  padding: 12px 16px 4px;
+  background: #FFFFFF;
+  border-left: 1px solid #CDBF9C;
+}
+
+/* ---------- Sidebar boxes ---------- */
+.box { margin-bottom: 12px; border: 1px solid #782F40; background: #FFFFFF; }
+.box h2 {
+  margin: 0;
+  padding: 0 8px;
+  background: #782F40 url(images/bar.gif) repeat-x;
+  font: bold 11px/24px Verdana, Geneva, sans-serif;
+  color: #FFFFFF;
+}
+.box ul { margin: 0; padding: 0; list-style: none; }
+.box li { border-top: 1px solid #CDBF9C; }
+.box li a {
+  display: block;
+  padding: 0 8px 0 22px;
+  background: #F1E9D2 url(images/nav.gif) repeat-x;
+  font-size: 11px;
+  line-height: 25px;
+  text-decoration: none;
+  position: relative;
+}
+.box li a:before {
+  content: url(images/arrow.gif);
+  position: absolute;
+  left: 9px;
+  top: -1px;
+}
+.box li a:hover,
+.box li a:focus { background: #CEB888; color: #4A181E; text-decoration: underline; }
+
+/* ---------- Content sections ---------- */
+.section { margin-bottom: 20px; }
+.section h2 {
+  margin: 0 0 10px;
+  padding-bottom: 3px;
+  border-bottom: 1px dotted #782F40;
+  font: bold 18px/1.3 "Trebuchet MS", Verdana, sans-serif;
+  color: #782F40;
+}
+.section p { margin: 0 0 12px; }
+.top { clear: both; margin-top: 8px; text-align: right; font-size: 10px; }
+
+.photo { padding: 4px; background: #FFFFFF; border: 1px solid #CDBF9C; }
+a:hover .photo, a:focus .photo { border-color: #782F40; background: #CEB888; }
+#profile { float: right; margin: 2px 0 10px 14px; }
+
+/* ---------- Beveled button ---------- */
+a.button {
+  display: inline-block;
+  padding: 4px 14px;
+  background: #E9DDBD;
+  border: 2px outset #E9DDBD;
+  font-weight: bold;
+  font-size: 11px;
+  color: #4A181E;
+  text-decoration: none;
+}
+a.button:hover  { background: #F6EDD3; }
+a.button:active { border-style: inset; }
+
+/* ---------- Gallery table ---------- */
+#photos { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+#photos td { padding: 0 5px; vertical-align: top; text-align: center; font-size: 10px; line-height: 1.5; }
+#photos img { width: 100%; height: auto; box-sizing: border-box; display: block; margin-bottom: 6px; }
+
+/* ---------- Footer ---------- */
+#footer {
+  clear: both;
+  padding: 10px;
+  background: #EFE6CD;
+  border-top: 1px solid #CDBF9C;
+  text-align: center;
+  font-size: 10px;
+  color: #5C4A3A;
+}
+#footer p { margin: 0; }
+
+/* ---------- Phones (the one thing here that isn't from 2004) ---------- */
+@media (max-width: 790px) {
+  body { padding: 0; font-size: 14px; }
+  #page { width: auto; border: 0; outline: 0; }
+  #banner { height: auto; min-height: 120px; padding-bottom: 14px; box-sizing: border-box; background-position: 80% top; background-size: cover; }
+  #banner h1 { padding-top: 22px; font-size: 28px; }
+  #banner p { width: auto; margin-right: 20px; font-size: 12px; text-shadow: 1px 1px 0 #2B0B10; }
+  #sidebar { float: none; width: auto; padding: 12px 12px 0; }
+  #content { margin-left: 0; border-left: 0; border-top: 1px solid #CDBF9C; }
+  .box h2, .box li a { font-size: 13px; }
+  .box li a { line-height: 40px; background-color: #E5D9BC; }
+  .box li a:before { top: 0; }
+  #profile { width: 130px; height: auto; }
+  #photos td { display: block; padding: 0 0 18px; font-size: 13px; }
+  #photos img { max-width: 330px; margin-left: auto; margin-right: auto; }
+  a.button { padding: 9px 18px; font-size: 13px; }
+  .top, #footer { font-size: 12px; }
+}
+/* small phones: slide the banner art right so it stays clear of the text */
+@media (max-width: 480px) {
+  #banner { background-size: auto 100%; background-position: right -130px top; }
+  #banner p { font-size: 11px; }
+}
